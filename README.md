@@ -6,7 +6,7 @@
 CyberShield is a beginner-friendly cybersecurity awareness project designed to help users identify common warning signs in suspicious URLs and potentially fraudulent messages.
 
 ## 🚀 Live Demo
-https://mallikarjun-1805.github.io/CyberShield-Updated/
+https://mallikarjun-1805.github.io/CyberShield/
 
 ## ✨ Features
 
