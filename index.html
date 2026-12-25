@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield | Digital Safety</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#08111f;color:#eaf1ff;
+ line-height:1.6
+}
+header{
+ background:#101e32;padding:18px 7%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px;
+ border-bottom:1px solid #263b56
+}
+.logo{font-size:25px;font-weight:bold;color:#43d9ff}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#d5e4fa;text-decoration:none}
+nav a:hover{color:#43d9ff}
+.hero{
+ padding:65px 7%;text-align:center;
+ background:linear-gradient(135deg,#102844,#10172c)
+}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero h1 span{color:#43d9ff}
+.hero p{color:#b8c9df;max-width:650px;margin:auto}
+.container{padding:35px 7%}
+.section-title{font-size:27px;margin-bottom:20px}
+.dashboard{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;margin-bottom:30px
+}
+.stat,.panel{
+ background:#122239;border:1px solid #263e5c;
+ border-radius:13px;padding:22px
+}
+.stat h3{font-size:14px;color:#a9bdd6}
+.stat p{font-size:30px;color:#43d9ff;font-weight:bold}
+.tools{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:20px
+}
+.panel h2{margin-bottom:12px;color:#43d9ff}
+.panel p{color:#b8c9df;margin-bottom:15px}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0 14px;
+ border:1px solid #39516f;border-radius:8px;
+ background:#091629;color:white;font-size:15px
+}
+textarea{min-height:120px;resize:vertical}
+button{
+ background:#19bce8;color:#06111e;
+ border:0;padding:12px 18px;border-radius:8px;
+ font-weight:bold;cursor:pointer;font-size:14px
+}
+button:hover{background:#64dfff}
+button.secondary{background:#344b68;color:white}
+.result{
+ display:none;margin-top:16px;padding:14px;
+ border-radius:8px;background:#0a192c;
+ border:1px solid #39516f;overflow-wrap:anywhere
+}
+.result.show{display:block}
+.result h3{margin-bottom:7px}
+.good{color:#55e6a5}
+.warning{color:#ffd166}
+.danger{color:#ff7777}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.tip{background:#122239;padding:18px;border-radius:10px;border:1px solid #263e5c}
+#historyList{margin-top:15px}
+.history-item{padding:12px 0;border-bottom:1px solid #34465e;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;background:#101e32;color:#a9bdd6}
+.small{font-size:12px;color:#9eb2cb}
+.quiz-option{
+ display:block;margin:9px 0;padding:10px;
+ background:#0a192c;border-radius:7px;cursor:pointer
+}
+.quiz-option input{width:auto;margin:0 8px 0 0}
+@media(max-width:600px){
+ .hero h1{font-size:31px}
+ header{justify-content:center}
+ nav{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🛡 CyberShield</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#scanner">URL Scanner</a>
+  <a href="#message">Message Analyzer</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#history">History</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>Stay Safe in the <span>Digital World</span></h1>
+ <p>
+  CyberShield is an educational cybersecurity awareness platform
+  that helps identify common warning signs in suspicious URLs
+  and messages.
+ </p>
+</section>
+
+<main class="container">
+
+ <h2 class="section-title">Your Security Dashboard</h2>
+
+ <div class="dashboard">
+  <div class="stat">
+   <h3>Total Scans</h3>
+   <p id="totalScans">0</p>
+  </div>
+  <div class="stat">
+   <h3>High-Risk Results</h3>
+   <p id="riskyScans">0</p>
+  </div>
+  <div class="stat">
+   <h3>Messages Analyzed</h3>
+   <p id="messageScans">0</p>
+  </div>
+ </div>
+
+ <div class="tools">
+
+  <section class="panel" id="scanner">
+   <h2>🔗 URL Safety Scanner</h2>
+   <p>Enter a URL to check for common suspicious patterns.</p>
+
+   <input id="urlInput" type="text"
+    placeholder="Example: https://example.com">
+
+   <button id="analyzeUrlBtn" type="button">Analyze URL</button>
+
+   <div class="result" id="urlResult" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="message">
+   <h2>✉ Message Analyzer</h2>
+   <p>Check a message for common scam warning signs.</p>
+
+   <textarea id="messageInput"
+    placeholder="Paste a suspicious message here..."></textarea>
+
+   <button id="analyzeMessageBtn" type="button">Analyze Message</button>
+
+   <div class="result" id="messageResult" aria-live="polite"></div>
+  </section>
+
+ </div>
+
+ <section class="container" id="quiz">
+  <h2 class="section-title">Cyber Safety Quiz</h2>
+  <div class="panel">
+   <p><strong>Question 1:</strong> Someone asks you to share your OTP. What should you do?</p>
+   <label class="quiz-option">
+    <input type="radio" name="q1" value="wrong"> Share it immediately
+   </label>
+   <label class="quiz-option">
+    <input type="radio" name="q1" value="right"> Never share your OTP
+   </label>
+   <label class="quiz-option">
+    <input type="radio" name="q1" value="wrong"> Post it online
+   </label>
+
+   <button id="quizBtn" type="button">Check Answer</button>
+   <div class="result" id="quizResult" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="container" id="history">
+  <h2 class="section-title">Scan History</h2>
+  <div class="panel">
+   <button class="secondary" id="clearHistoryBtn" type="button">Clear History</button>
+   <div id="historyList"></div>
+  </div>
+ </section>
+
+ <section class="container">
+  <h2 class="section-title">Cyber Safety Tips</h2>
+  <div class="tips">
+   <div class="tip"><h3>🔐 Protect Passwords</h3><p>Use unique passwords and never share them.</p></div>
+   <div class="tip"><h3>🔎 Check Links</h3><p>Verify website addresses before opening links.</p></div>
+   <div class="tip"><h3>🚫 Avoid OTP Sharing</h3><p>Never share OTPs or banking details with strangers.</p></div>
+   <div class="tip"><h3>📢 Report Scams</h3><p>Report suspicious messages to the relevant platform or authority.</p></div>
+  </div>
+ </section>
+
+ <p class="small">
+  Disclaimer: This is a rule-based educational prototype, not an antivirus
+  or live threat-intelligence service. Results are estimates, not proof
+  that a URL or message is safe or malicious.
+ </p>
+
+</main>
+
+<footer>
+ <p>© 2026 CyberShield | Cyber Awareness Project</p>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let historyData = [];
+try {
+ const saved = localStorage.getItem("cybershieldHistory");
+ historyData = saved ? JSON.parse(saved) : [];
+ if (!Array.isArray(historyData)) historyData = [];
+} catch (error) {
+ historyData = [];
+}
+
+let totalScans = 0;
+let riskyScans = 0;
+let messageScans = 0;
+
+function saveHistory(type, value, risk) {
+ const item = {
+  type: type,
+  value: value,
+  risk: risk,
+  date: new Date().toLocaleString()
+ };
+
+ historyData.unshift(item);
+ historyData = historyData.slice(0, 30);
+
+ try {
+  localStorage.setItem("cybershieldHistory", JSON.stringify(historyData));
+ } catch (error) {
+  console.warn("Could not save browser history.", error);
+ }
+
+ renderHistory();
+}
+
+function escapeHTML(value) {
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+}
+
+function updateDashboard() {
+ $("totalScans").textContent = totalScans;
+ $("riskyScans").textContent = riskyScans;
+ $("messageScans").textContent = messageScans;
+}
+
+function renderHistory() {
+ const list = $("historyList");
+
+ if (historyData.length === 0) {
+  list.innerHTML = "<p>No scans yet. Your results will appear here.</p>";
+  return;
+ }
+
+ list.innerHTML = historyData.map(item => `
+  <div class="history-item">
+   <strong>${escapeHTML(item.type)}</strong> —
+   ${escapeHTML(item.risk)}<br>
+   <span>${escapeHTML(item.value)}</span><br>
+   <span class="small">${escapeHTML(item.date)}</span>
+  </div>
+ `).join("");
+}
+
+function analyzeURL() {
+ const value = $("urlInput").value.trim();
+ const result = $("urlResult");
+
+ result.classList.add("show");
+
+ if (!value) {
+  result.innerHTML = '<h3 class="warning">Enter a URL first.</h3>';
+  return;
+ }
+
+ let parsed;
+
+ try {
+  parsed = new URL(value);
+ } catch (error) {
+  result.innerHTML = '<h3 class="danger">Invalid URL format</h3><p>Enter a complete URL such as https://example.com</p>';
+  return;
+ }
+
+ if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+  result.innerHTML = '<h3 class="danger">Unsupported URL protocol</h3>';
+  return;
+ }
+
+ const host = parsed.hostname.toLowerCase();
+ const full = value.toLowerCase();
+
+ const checks = [
+  {name:"Uses an IP address instead of a domain", match:/^(\d{1,3}\.){3}\d{1,3}$/.test(host), points:25},
+  {name:"Contains an '@' symbol", match:full.includes("@"), points:20},
+  {name:"Uses an unusual port", match:parsed.port !== "" && !["80","443"].includes(parsed.port), points:15},
+  {name:"Contains a URL shortening service", match:/bit\.ly|tinyurl\.com|t\.co|shorturl\.at/i.test(host), points:20},
+  {name:"Contains suspicious words", match:/login|verify|account|secure|update|free|gift|claim|password/i.test(full), points:10},
+  {name:"Uses an unusually long hostname", match:host.length > 35, points:10},
+  {name:"Contains an internationalized hostname", match:host.startsWith("xn--") || host.includes(".xn--"), points:10},
+  {name:"Uses HTTP instead of HTTPS", match:parsed.protocol === "http:", points:10}
+ ];
+
+ let score = 0;
+ const findings = [];
+
+ checks.forEach(check => {
+  if (check.match) {
+   score += check.points;
+   findings.push(check.name);
+  }
+ });
+
+ score = Math.min(score, 100);
+
+ let level = "Low";
+ let css = "good";
+
+ if (score >= 50) {
+  level = "High";
+  css = "danger";
+ } else if (score >= 20) {
+  level = "Medium";
+  css = "warning";
+ }
+
+ const findingHTML = findings.length
+  ? "<ul>" + findings.map(f => "<li>" + escapeHTML(f) + "</li>").join("") + "</ul>"
+  : "<p>No listed warning patterns were detected.</p>";
+
+ result.innerHTML = `
+  <h3 class="${css}">${level} Warning Score: ${score}/100</h3>
+  <p>URL: ${escapeHTML(value)}</p>
+  <h4>Detected signals:</h4>
+  ${findingHTML}
+  <p class="small">This is a heuristic estimate. It does not verify the website or guarantee safety.</p>
+ `;
+
+ totalScans++;
+ if (level === "High") riskyScans++;
+ updateDashboard();
+ saveHistory("URL Scan", value, level);
+}
+
+function analyzeMessage() {
+ const value = $("messageInput").value.trim();
+ const result = $("messageResult");
+
+ result.classList.add("show");
+
+ if (!value) {
+  result.innerHTML = '<h3 class="warning">Enter a message first.</h3>';
+  return;
+ }
+
+ const checks = [
+  {name:"Urgent or threatening language", pattern:/urgent|immediately|act now|account blocked|suspended|expires today/i, points:20},
+  {name:"Requests for OTP or password", pattern:/otp|one.time.password|password|pin code|cvv/i, points:30},
+  {name:"Promises of prizes or free rewards", pattern:/you won|winner|prize|free gift|lottery|reward/i, points:20},
+  {name:"Requests for money or payment", pattern:/send money|transfer money|pay now|processing fee|payment required/i, points:25},
+  {name:"Contains a web link", pattern:/https?:\/\/|www\./i, points:10},
+  {name:"Impersonation language", pattern:/bank support|customer care|government officer|your account/i, points:15}
+ ];
+
+ let score = 0;
+ const findings = [];
+
+ checks.forEach(check => {
+  if (check.pattern.test(value)) {
+   score += check.points;
+   findings.push(check.name);
+  }
+ });
+
+ score = Math.min(score, 100);
+
+ let level = "Low";
+ let css = "good";
+
+ if (score >= 50) {
+  level = "High";
+  css = "danger";
+ } else if (score >= 20) {
+  level = "Medium";
+  css = "warning";
+ }
+
+ const findingHTML = findings.length
+  ? "<ul>" + findings.map(f => "<li>" + escapeHTML(f) + "</li>").join("") + "</ul>"
+  : "<p>No listed warning patterns were detected.</p>";
+
+ result.innerHTML = `
+  <h3 class="${css}">${level} Warning Score: ${score}/100</h3>
+  <h4>Detected signals:</h4>
+  ${findingHTML}
+  <p><strong>Recommendation:</strong> Do not share OTPs, passwords or banking information. Verify unexpected requests through official channels.</p>
+  <p class="small">This is a rule-based estimate, not a verified scam detection result.</p>
+ `;
+
+ totalScans++;
+ messageScans++;
+ if (level === "High") riskyScans++;
+ updateDashboard();
+ saveHistory("Message Scan", value, level);
+}
+
+function checkQuiz() {
+ const answer = document.querySelector('input[name="q1"]:checked');
+ const result = $("quizResult");
+
+ result.classList.add("show");
+
+ if (!answer) {
+  result.innerHTML = '<h3 class="warning">Please select an answer.</h3>';
+  return;
+ }
+
+ if (answer.value === "right") {
+  result.innerHTML = '<h3 class="good">Correct! Never share your OTP.</h3>';
+ } else {
+  result.innerHTML = '<h3 class="danger">Incorrect. Keep your OTP private.</h3>';
+ }
+}
+
+function clearHistory() {
+ if (!confirm("Are you sure you want to clear scan history?")) return;
+
+ historyData = [];
+
+ try {
+  localStorage.removeItem("cybershieldHistory");
+ } catch (error) {
+  console.warn("Could not clear saved history.", error);
+ }
+
+ renderHistory();
+}
+
+$("analyzeUrlBtn").addEventListener("click", analyzeURL);
+$("analyzeMessageBtn").addEventListener("click", analyzeMessage);
+$("quizBtn").addEventListener("click", checkQuiz);
+$("clearHistoryBtn").addEventListener("click", clearHistory);
+
+renderHistory();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
